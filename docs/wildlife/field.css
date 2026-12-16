@@ -263,3 +263,44 @@ body[data-habitat=water] #stats dd{text-wrap:balance}
   .habitats a{font-size:12px}
   #species a{gap:4px}
 }
+#to-workshop[hidden],#workshop[hidden],#process-film[hidden],#film-fallback[hidden]{display:none}
+#to-workshop{display:inline-flex;align-items:center;gap:10px;color:var(--line);font-size:15px;line-height:1.4;margin-top:12px;padding:5px 0;text-underline-offset:4px}
+#to-workshop::before{content:'';border-block:6px solid transparent;border-left:9px solid currentColor}
+#workshop{scroll-margin-top:20px;margin-top:clamp(34px,5vw,68px);border-block:1px solid var(--edge);padding:clamp(22px,3vw,40px) 0}
+#workshop+.entry{border-top:0;margin-top:0}
+#workshop .process-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin-bottom:22px}
+#process-note{color:var(--line);font-size:clamp(14px,1.2vw,17px);font-weight:550;line-height:1.6}
+.process-layout{display:grid;grid-template-columns:minmax(0,1.63fr) minmax(355px,1fr);align-items:center;gap:clamp(22px,3.8vw,60px)}
+.process-layout figure{min-width:0;margin:0}
+#process-film{display:block;width:100%;height:auto;aspect-ratio:5/3;border-radius:6px;overflow:hidden;background:var(--scene)}
+#full-line{display:inline-flex;align-items:center;gap:12px;color:var(--line);font-size:clamp(14px,1.08vw,16px);line-height:1.55;padding-block:12px 4px;text-underline-offset:4px}
+#full-line::before{content:'';display:block;flex:0 0 auto;width:14px;height:12px;border:1px solid currentColor;box-shadow:inset 0 0 0 3px var(--scene);background:currentColor;border-radius:2px}
+#film-fallback{display:inline-block;color:var(--line);padding-block:20px}
+#process-steps{counter-reset:process;list-style:none;padding:0;margin:0;display:grid;gap:clamp(13px,1.36vw,22px)}
+#process-steps li{counter-increment:process;position:relative;padding-left:44px}
+#process-steps li::before{content:'0' counter(process);position:absolute;left:0;top:.12em;font-family:var(--mono);font-size:16px;font-weight:600;color:var(--line)}
+#process-steps h3,#workshop summary{font-family:var(--label);font-size:clamp(16px,1.16vw,19px);font-weight:600;line-height:1.35;letter-spacing:-.01em}
+#process-steps p,#process-issue{margin:5px 0 0;color:var(--shade);font-size:clamp(15px,1.08vw,17px);line-height:1.55;text-wrap:pretty}
+#workshop details{margin:18px 0 0;padding-top:10px;border-top:1px solid var(--edge)}
+#workshop summary{cursor:pointer;color:var(--line);padding:9px 0}
+#process-issue{margin-bottom:6px}
+@media(min-width:1041px) and (max-width:1220px){.process-layout{align-items:start;grid-template-columns:1.4fr 1fr}}
+@media(max-width:1040px){
+  .process-layout{grid-template-columns:1fr}
+  #process-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  #process-steps li{padding-left:0}
+  #process-steps li::before{display:block;position:static;margin-bottom:6px}
+}
+@media(max-width:760px){
+  #process-steps{grid-template-columns:1fr;gap:17px}
+  #process-steps li{padding-left:35px}
+  #process-steps li::before{position:absolute}
+  #workshop .process-top{margin-bottom:14px}
+}
+body:is([data-mob=brass_shrimp],[data-mob=dew_frog],[data-mob=silt_crab]) #moves{grid-template-columns:repeat(12,minmax(0,1fr))}
+body:is([data-mob=brass_shrimp],[data-mob=dew_frog],[data-mob=silt_crab]) #moves button:nth-child(n){grid-column:span 3}
+body:is([data-mob=brass_shrimp],[data-mob=dew_frog],[data-mob=silt_crab]) #moves button:nth-child(n+5){grid-column:span 4}
+@media(max-width:430px){
+ body:is([data-mob=brass_shrimp],[data-mob=dew_frog],[data-mob=silt_crab]) #moves button:nth-child(n){grid-column:span 6;font-size:13px}
+ body:is([data-mob=brass_shrimp],[data-mob=dew_frog],[data-mob=silt_crab]) #moves button:last-child{grid-column:span 12}
+}

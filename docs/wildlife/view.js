@@ -113,6 +113,79 @@
         return reach ? [...row,.5] : row
       })]
     })
+// The exported Blockbench pivots drive both the animal and the real pack item in its grasp.
+    const handoff=new Set(['lift','lower','catch','pass','shed'])
+    const working=['brass_shrimp','dew_frog','silt_crab'].includes(entry.id)
+    const cargo=[],tools=[]
+    if(working){
+      const shape=new T.BufferGeometry()
+      shape.setAttribute('position',new T.Float32BufferAttribute([-.5,-.5,0,.5,-.5,0,.5,.5,0,-.5,.5,0],3))
+      shape.setAttribute('uv',new T.Float32BufferAttribute([0,0,1,0,1,1,0,1],2))
+      shape.setIndex([0,1,2,0,2,3])
+      shape.computeVertexNormals()
+      geometries.push(shape)
+      for(const name of ['rusty_scrap','clean_scrap','sun_pollen','dew_pearl']){
+        if(textures[name])tools.push(new T.MeshLambertMaterial({map:textures[name],alphaTest:.5}))
+      }
+      for(let j=0;j<(entry.id==='silt_crab'?2:1);j++){
+        const stack=new T.Mesh(shape,tools[0])
+        stack.visible=false
+        cargo.push(stack);scene.add(stack)
+      }
+    }
+    const a=new T.Vector3(),b=new T.Vector3(),far=new T.Vector3(0,16,-16)
+    const ease=(x,y,n)=>{let r=Math.min(1,Math.max(0,(n-x)/(y-x)));return r*r*(3-2*r)}
+    function inHand(){
+      const name=clips[mode],t=20*(time%loops[mode][0])
+      const weight=blend[mode]
+      for(const stack of cargo)stack.visible=false
+      if(bones.tongue){
+        bones.tongue.visible=name==='catch'&&t>=7&&t<17
+        bones.bead.visible=name!=='pass'||t<3||t>22
+      }
+      if(weight<.15)return
+      function put(i,pos,kind,size,spin){
+        if(size<.08)return
+        const stack=cargo[i]
+        stack.visible=true;stack.material=tools[kind]
+        stack.position.copy(pos)
+        stack.quaternion.copy(camera.quaternion)
+        stack.rotateZ(spin)
+        stack.scale.setScalar(size*weight)
+      }
+      if(entry.id==='brass_shrimp'){
+        if(name==='idle'||name==='swim'||name==='flop')return
+        bones.pincer_l.localToWorld(a.set(0,0,-3.58))
+        bones.pincer_r.localToWorld(b.set(0,0,-3.58))
+        a.lerp(b,.5)
+        const clean=name==='offer'||name==='lower'
+        if(name==='lift'&&t<12)a.copy(far)
+        if(name==='lower'&&t>12)a.copy(far)
+        if(name==='lift'||name==='lower')a.lerp(far,ease(7,11,t)*(1-ease(13,18,t)))
+        put(0,a,+clean,6.1,name==='wash'?.34*Math.sin(t*.61):.09)
+      }else if(name==='catch'){
+        bones.tongue.localToWorld(a.set(0,0,-3.12))
+        if(t<12)a.copy(far)
+        else a.lerp(far,1-ease(13,17,t))
+        put(0,a,0,5.3*(1-ease(14,18,t)),.2)
+      }else if(name==='pass'&&t>=3){
+        bones.bead.localToWorld(a.set(0,0,0))
+        const f=ease(4,12,t)
+        a.lerp(far,f);a.y+=7.2*Math.sin(f*Math.PI)
+        put(0,a,1,5.2*(1-ease(23,28,t)),f*1.57)
+      }else if(name==='shed'){
+        const f=ease(1,11,t),land=ease(14,20,t)
+        for(let i=0;i<2;i++){
+          const side=i?-1:1
+          bones.shell.localToWorld(a.set(side*4.2,3.35,-2.4))
+          bones[i?'thumb_r':'thumb_l'].localToWorld(b.set(side*.61,0,-2.96))
+          a.lerp(b,f);a.y+=4.5*Math.sin(Math.PI*f)
+          a.lerp(far,land);a.x+=side*1.25*land
+          put(i,a,+(t>7),6.1*ease(0,4,t)*(1-ease(28,33,t)),side*(.35+.83*f))
+        }
+      }
+    }
+
     const blend=clips.map((_,i)=>Number(i===entry.start))
     const hints=entry.hints
     let mode=entry.start,time=.16,prev=0,paused=reduced.matches,seen=true,spin=false,zoom=1
@@ -140,10 +213,12 @@
       }
       mat.emissiveIntensity=mode===2 ? .80+.19*Math.sin(time*5.236) : .90+.09*Math.sin(time*2.16)
       if(document.body.dataset.habitat==='water'&&!$('terrarium').classList.contains('night'))mat.emissiveIntensity*=.32
+      if(working)inHand()
       renderer.render(scene,camera)
     }
     function orbit(azimuth,polar){
-      const radius=Math.max(entry.scale[0],entry.scale[1]/camera.aspect)/zoom
+      const wide=handoff.has(clips[mode])
+      const radius=Math.max(wide?Math.max(59,entry.scale[0]):entry.scale[0],(wide?Math.max(66,entry.scale[1]):entry.scale[1])/camera.aspect)/zoom
       camera.position.setFromSphericalCoords(radius,Math.max(.10,Math.min(3.01,polar)),azimuth).add(controls.target)
       controls.update()
       render()
@@ -178,8 +253,12 @@
     }
     function modeTo(i){
       if(i<0||i>=clips.length)return
+      const active=handoff.has(clips[i])||entry.id==='brass_shrimp'&&clips[i]==='wash'
+      const anchor=active ? (entry.id==='silt_crab'?[0,9,-4]:entry.id==='brass_shrimp'&&clips[i]==='wash'?[0,10,-2.35]:(clips[i]==='pass'?[0,14,-4]:entry.id==='brass_shrimp'?[0,12.4,-4]:[0,11,-4])) : entry.target
+      controls.target.set(...anchor)
       mode=i
-      if((location.hash!=='#pond'||canvas.dataset.ready==='true')&&location.hash!=='#'+clips[i]){
+      if(working)orbit(controls.getAzimuthalAngle(),controls.getPolarAngle())
+      if((!['#pond','#workshop'].includes(location.hash)||canvas.dataset.ready==='true')&&location.hash!=='#'+clips[i]){
         try{ history.replaceState(null,'','#'+clips[i]) }catch{}
       }
       time=0
@@ -255,6 +334,7 @@
       reduced.removeEventListener('change',reduce)
       geometries.forEach(g=>g.dispose())
       Object.values(textures).forEach(t=>t.dispose())
+      tools.forEach(tool=>tool.dispose())
       mat.dispose();renderer.dispose()
     }
     addEventListener('pagehide',e=>{if(!e.persisted)dispose()})

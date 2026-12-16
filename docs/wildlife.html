@@ -10,11 +10,11 @@
 <link rel="stylesheet" href="fonts/faces.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="book.css">
-<script defer src="book.js?v=b6047f16fb"></script>
-<link rel="stylesheet" href="wildlife/field.css?v=ef51ee27ec">
+<script defer src="book.js?v=f2503c21a3"></script>
+<link rel="stylesheet" href="wildlife/field.css?v=49c25d3e93">
 <script defer src="copperwing/three-orbit.min.js"></script>
-<script defer src="wildlife/field.js?v=3c08dfa9d6"></script>
-<script defer src="wildlife/view.js?v=18ad06cf55"></script>
+<script defer src="wildlife/field.js?v=620ab17006"></script>
+<script defer src="wildlife/view.js?v=54ac83f42b"></script>
 </head>
 <body class="page-wildlife">
 <div class="wrap">
@@ -77,7 +77,7 @@
       <figcaption class="model-hint"><span id="explain" role="status">Для управления моделью нужен JavaScript.</span></figcaption>
     </figure>
     <aside class="dossier">
-      <section class="purpose"><h2 id="purpose-title">Зачем он нужен</h2><p id="purpose"></p></section>
+      <section class="purpose"><h2 id="purpose-title">Зачем он нужен</h2><p id="purpose"></p><a id="to-workshop" href="#workshop" hidden>Как это работает с Create</a></section>
       <section class="attributes">
         <div class="attr-head"><h2>Характеристики</h2><span id="role"></span></div>
         <dl class="attr-list" id="stats"></dl>
@@ -97,6 +97,22 @@
     <table aria-labelledby="compare-title"><thead><tr id="labels"><th scope="col">Обитатель</th></tr></thead><tbody id="ratings"></tbody></table>
     <p>Здоровье и урон указаны в сердцах. Урон рассчитан для игрока без брони на нормальной сложности. Скорость берётся из базовых атрибутов Minecraft.</p>
   </dialog>
+  <section id="workshop" hidden aria-labelledby="process-title">
+    <div class="process-top">
+      <div><p class="eyebrow">Create в действии</p><h2 id="process-title"></h2></div>
+      <p id="process-note"></p>
+    </div>
+    <div class="process-layout">
+      <figure>
+        <video id="process-film" preload="none" controls muted loop playsinline width="1200" height="720" aria-describedby="process-steps"></video>
+        <a id="film-fallback" hidden>Открыть запись из игры</a>
+      </figure>
+      <div>
+        <ol id="process-steps"></ol>
+        <details><summary>Если что-то пошло не так</summary><p id="process-issue"></p></details>
+      </div>
+    </div>
+  </section>
   <section class="entry" aria-labelledby="title">
     <div class="entry-main"><p class="eyebrow">Полевые заметки</p>
       <h2 id="title"></h2>
@@ -131,7 +147,7 @@
 </main>
 
 <footer class="imprint">
-   <span>Вторая весна · 0.11.0</span><span>Minecraft 1.21.1 · NeoForge · Create by Fuuka</span>
+   <span>Вторая весна · 0.12.0</span><span>Minecraft 1.21.1 · NeoForge · Create by Fuuka</span>
    <span class="files"><a href="CREDITS.txt">Об издании</a></span>
    <button id="backtop" type="button">Наверх ↑</button>
 </footer>
