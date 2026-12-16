@@ -1,13 +1,13 @@
 # Вторая весна · Create by Fuuka
 
-[Открыть справочник](https://ifuuka.github.io/second-spring-wiki/) · Minecraft 1.21.1 · NeoForge · Издание 0.10.0
+[Открыть справочник](https://guide.superfuukagames.ru/) · Minecraft 1.21.1 · NeoForge · Издание 0.10.0
 
 В пустоши остался металл, а вернуть растения и воду предстоит тебе. Справочник поможет запустить первую станцию, выбрать место для снежной равнины и найти спутников для вылазок.
 
-- [Первые шаги](https://ifuuka.github.io/second-spring-wiki/#first) и [подключение станций](https://ifuuka.github.io/second-spring-wiki/#drive)
-- [Карта тепла](https://ifuuka.github.io/second-spring-wiki/climate.html) с примерами для мира с ключом 1201
-- [Погода](https://ifuuka.github.io/second-spring-wiki/weather.html#aurora) и [панорама звёздного неба](https://ifuuka.github.io/second-spring-wiki/weather.html#sky)
-- [Фауна](https://ifuuka.github.io/second-spring-wiki/wildlife.html#dig) с 3D-моделями шести обитателей и таблицей сравнения
+- [Первые шаги](https://guide.superfuukagames.ru/#first) и [подключение станций](https://guide.superfuukagames.ru/#drive)
+- [Карта тепла](https://guide.superfuukagames.ru/climate.html) с примерами для мира с ключом 1201
+- [Погода](https://guide.superfuukagames.ru/weather.html#aurora) и [панорама звёздного неба](https://guide.superfuukagames.ru/weather.html#sky)
+- [Фауна](https://guide.superfuukagames.ru/wildlife.html#dig) с 3D-моделями шести обитателей и таблицей сравнения
 
 ## Без интернета
 
