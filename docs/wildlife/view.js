@@ -91,6 +91,21 @@
       geometries.push(shape)
     }
     const clips=Object.keys(data.loops)
+    // Keep lift, body motion and secondary animation on the original timeline.
+    // These rigs reach forward with a planted foot. Shift just the swing by half a stride.
+    const loops=clips.map(clip=>{
+      const fox=entry.id==='ore_fox'&&clip==='walk'
+      const sixLegs=(entry.id==='silt_crab'&&clip==='scuttle')||
+        (entry.id==='ashhorn'&&(clip==='walk'||clip==='rush'))
+      if(!fox&&!sixLegs)return data.loops[clip]
+      const [seconds,rows]=data.loops[clip]
+      return [seconds,rows.map(row=>{
+        const [name,channel]=row
+        const reach=fox ? channel===3&&/^(front|rear)_[lr]$/.test(name)
+                        : channel===4&&/^hip_[lr][012]$/.test(name)
+        return reach ? [...row,.5] : row
+      })]
+    })
     const blend=clips.map((_,i)=>Number(i===entry.start))
     const hints=entry.hints
     let mode=entry.start,time=.16,prev=0,paused=reduced.matches,seen=true,spin=false,zoom=1
@@ -104,10 +119,10 @@
       for(let i=0;i<blend.length;i++){
         const w=blend[i]
         if(w<.001)continue
-        const [seconds,rows]=data.loops[clips[i]],phase=(time%seconds)/seconds
-        for(const [name,channel,values] of rows){
+        const [seconds,rows]=loops[i],phase=(time%seconds)/seconds
+        for(const [name,channel,values,offset=0] of rows){
           const obj=channel<3?bones[name].position:bones[name].rotation
-          obj['xyz'[channel%3]]+=w*sample(values,phase)*(channel<3?1:Math.PI/180)
+          obj['xyz'[channel%3]]+=w*sample(values,phase+offset)*(channel<3?1:Math.PI/180)
         }
       }
       mat.emissiveIntensity=mode===2 ? .80+.19*Math.sin(time*5.236) : .90+.09*Math.sin(time*2.16)
