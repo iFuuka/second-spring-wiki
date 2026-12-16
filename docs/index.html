@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Как вернуть жизнь в пустошь. Первые шаги, устройство станций, субстраты и полигон.">
+<title>Вторая весна · Create by Fuuka</title>
+<link rel="icon" href="img/sunbell.png">
+<link rel="stylesheet" href="fonts/faces.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="book.css">
+<script defer src="book.js"></script>
+<link rel="preload" as="image" href="img/stations.png">
+<script defer src="atlas.js"></script>
+</head>
+<body class="page-index">
+<div class="wrap">
+<a class="skip" href="#main">К содержанию</a>
+<header class="masthead">
+  <a class="wordmark" href="index.html" aria-label="Create by Fuuka, главная">
+    <img src="img/sunbell.png" alt="" width="34" height="34" class="icon">
+    <span>Create by Fuuka<small>Полевой справочник</small></span>
+  </a>
+  <nav id="chapters" aria-label="Разделы справочника"><a href="#first">Как начать</a>
+<a href="#stations">Станции</a>
+<a href="#valley">Долина</a>
+<a href="climate.html">Климат</a>
+<a href="weather.html">Погода</a>
+<a href="wildlife.html">Фауна</a>
+<a href="#range">Полигон</a>
+</nav>
+  <div class="mast-tools">
+    <button id="find" type="button" aria-label="Поиск по справочнику" aria-haspopup="dialog"><i aria-hidden="true"></i><span>Поиск</span><kbd>/</kbd></button>
+    <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="chapters">Меню</button>
+  </div>
+</header>
+<main id="main">
+  <div class="intro"><div><div class="eyebrow" id="section-number">Станции</div><h1 id="page-title">Вторая весна</h1></div><p id="introText">Три станции на краю ожившей пустоши. Выбери модель, чтобы посмотреть, куда подвести вал, воду и субстрат.</p></div>
+  <section id="stations" class="layout" aria-label="Станции восстановления">
+    <figure>
+      <div class="subject"><img width="1536" height="896" src="img/stations.png" id="equipment" alt="Малая, средняя и большая станции у границы луга"></div>
+      <div class="group" role="group" aria-label="Осмотреть станцию" id="units">
+        <button aria-pressed="true">Общий вид</button><button>Малая</button><button>Средняя</button><button>Большая</button><button>Сзади</button><button>Пульт</button>
+      </div>
+      <figcaption><span id="unitCredit">Слева направо стоят малая, средняя и большая станции.</span><a href="img/stations.png" id="unitURL" target="_blank" rel="noopener">Открыть кадр</a></figcaption>
+    </figure>
+    <aside aria-live="polite" aria-atomic="true" id="unitData">
+      <h2>Станции восстановления</h2>
+      <p>Каждой станции достаточно одного блока. Боковые окна показывают уровень воды. Во время посева движутся поршни.</p>
+    </aside>
+  </section>
+  <section id="valley" class="layout" aria-label="Сравнение пейзажей" hidden>
+    <figure>
+      <div class="subject compare" id="comparison">
+        <img id="after" width="1536" height="896" alt="Тот же рельеф после работы станций">
+        <img id="before" class="top" width="1536" height="896" alt="Исходная пустошь со скоплениями металлолома">
+        <span class="label left">Пустошь</span><span id="rightLabel" class="label right">Долина</span>
+        <div class="cursor"></div><input type="range" min="0" max="100" value="43" id="reveal" aria-label="Доля исходной пустоши слева">
+      </div>
+      <div class="group" id="scenes" role="group" aria-label="Выбрать вид"><button aria-pressed="true">Склон</button><button>С высоты</button><button>Всходы</button><button>Ночь</button></div>
+      <figcaption><span id="sceneCredit">Передвинь границу мышью, пальцем или стрелками клавиатуры.</span><a id="sceneURL" href="img/day.png" target="_blank" rel="noopener">Открыть кадр</a></figcaption>
+    </figure>
+    <aside>
+      <div><p class="kicker">Пепельная долина · мир 1201</p><h2>Четыре участка</h2></div>
+      <p>Четыре станции с радиусом 16 засеяли <strong>2 256 клеток</strong>. Сухие стволы, лом и скальные выступы остались на своих местах.</p>
+      <div class="botany" id="crops" role="group" aria-label="Выбор субстрата">
+        <button aria-pressed="true"><img src="img/meadow_charge.png" alt="">Луг</button>
+        <button><img src="img/grove_charge.png" alt="">Роща</button>
+        <button><img src="img/marsh_charge.png" alt="">Пойма</button>
+        <button><img src="img/starlight_charge.png" alt="">Светосад</button>
+      </div>
+      <p id="cropDetail" aria-live="polite"></p><a href="climate.html">Как вернуть зиму и пустыню</a>
+    </aside>
+  </section>
+  <section id="first" class="layout" aria-label="Начало игры" hidden>
+    <figure>
+      <div class="subject"><img width="1536" height="896" id="page" alt="Создание мира типа «Вторая весна»"></div>
+      <div class="group" id="pages" role="group" aria-label="Глава"><button aria-pressed="true">Новый мир</button><button>Посев</button><button>Почва</button><button>Автосбор</button><button>Пчёлы</button></div>
+      <figcaption><span id="pageCredit"></span><a id="pageURL" href="img/world.png" target="_blank" rel="noopener">Открыть кадр</a></figcaption>
+    </figure>
+    <aside id="chapter" aria-live="polite" aria-atomic="true"></aside>
+  </section>
+  <section id="drive" class="layout" aria-label="Подключение вала" hidden>
+    <div>
+      <div id="views" aria-live="polite"></div>
+      <div class="group" id="motor" role="group" aria-label="Привод большой станции"><button aria-pressed="true">Без привода</button><button>С мотором · 64 об/мин</button></div>
+    </div>
+    <aside>
+      <div><p class="kicker">Большая станция</p><h2>Сторона вала</h2></div>
+      <p>Короткий вал встроен в корпус. Поверни механизм ключом Create, затем подведи вращение строго по оси. Штуцер с каплей всегда остаётся с противоположной стороны.</p>
+      <p>Здесь показаны машины из мира, созданного на версии 0.4.8. Нажми на любой кадр, чтобы рассмотреть крепление. Второй режим показывает те же машины с подключёнными моторами.</p>
+      <a href="#stations">Вернуться к станциям</a>
+    </aside>
+  </section>
+  <section id="range" class="layout" aria-label="Полевой полигон" hidden>
+    <figure>
+      <div class="subject"><img width="1536" height="896" id="field" alt="Четыре площадки для испытаний"></div>
+      <div class="group" id="tour" role="group" aria-label="Точка на полигоне">
+        <button aria-pressed="true">Сверху</button><button>Старт</button><button>Роща</button><button>Водопровод</button><button>Пыльца</button><button>После посева</button><button>Ночью</button>
+      </div>
+      <figcaption><span id="fieldCredit"></span><a id="fieldURL" href="img/range.png" target="_blank" rel="noopener">Открыть кадр</a></figcaption>
+    </figure>
+    <aside>
+      <div><p class="kicker">Творческий режим · команды включены</p><h2>Полевой полигон</h2></div>
+      <p id="fieldInfo" aria-live="polite"></p>
+      <div class="rule"></div>
+      <p>Радиус ограничен восемью блоками, чтобы участки не пересекались. В баке каждой станции есть вода. <strong>Выключи рычаг</strong> на медной плите, чтобы начать посев.</p>
+      <p>На снимках показан пример мастерской. Чтобы повторить опыт в своём мире, начни с <a href="#first">первого посева</a>.</p>
+    </aside>
+  </section>
+  <noscript>Для смены кадров нужен JavaScript. Открой <a href="img/after.png">долину после посева</a> или <a href="img/rear.png">станции сзади</a>.</noscript>
+</main>
+<footer class="imprint">
+   <span>Вторая весна · 0.10.0</span><span>Minecraft 1.21.1 · NeoForge · Create by Fuuka</span>
+   <span class="files"><a href="CREDITS.txt">Об издании</a></span>
+   <button id="backtop" type="button">Наверх ↑</button>
+</footer>
+</div>
+</body>
+</html>

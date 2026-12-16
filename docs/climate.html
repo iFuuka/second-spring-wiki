@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Как найти холодные и жаркие районы и восстановить снежную равнину или пустыню. Интерактивная карта мира 1201.">
+<title>Карта тепла · Create by Fuuka</title>
+<link rel="icon" href="img/sunbell.png">
+<link rel="stylesheet" href="fonts/faces.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="book.css">
+<script defer src="book.js"></script>
+<link rel="stylesheet" href="climate/map.css">
+<script defer src="climate/samples.js"></script>
+<script defer src="climate/map.js"></script>
+</head>
+<body class="page-climate">
+<div class="wrap">
+<a class="skip" href="#main">К содержанию</a>
+<header class="masthead">
+  <a class="wordmark" href="index.html" aria-label="Create by Fuuka, главная">
+    <img src="img/sunbell.png" alt="" width="34" height="34" class="icon">
+    <span>Create by Fuuka<small>Полевой справочник</small></span>
+  </a>
+  <nav id="chapters" aria-label="Разделы справочника"><a href="index.html#first">Как начать</a>
+<a href="index.html#stations">Станции</a>
+<a href="index.html#valley">Долина</a>
+<a href="climate.html" aria-current="page">Климат</a>
+<a href="weather.html">Погода</a>
+<a href="wildlife.html">Фауна</a>
+<a href="index.html#range">Полигон</a>
+</nav>
+  <div class="mast-tools">
+    <button id="find" type="button" aria-label="Поиск по справочнику" aria-haspopup="dialog"><i aria-hidden="true"></i><span>Поиск</span><kbd>/</kbd></button>
+    <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="chapters">Меню</button>
+  </div>
+</header>
+<main id="main">
+  <div class="intro">
+    <div><div class="eyebrow">Климат · Мир 1201</div><h1>Карта тепла</h1></div>
+    <p>Один субстрат даёт снег, траву или песок. Всё решает место, где стоит станция. Выбери точку на карте, чтобы увидеть результат.</p>
+  </div>
+  <section class="atlas-map">
+    <figure class="map-box">
+      <div class="map-bar"><span>Вторая весна · пример</span><strong>↑ Север</strong></div>
+      <canvas id="heat" width="660" height="660" tabindex="0" aria-label="Индекс тепла по региону. Выбери точку мышью, касанием или стрелками. Масштаб меняют клавиши 1, 2 и 3."></canvas>
+      <div class="group" id="radii" role="group" aria-label="Радиус замера в блоках"><button>±512</button><button>±2 048</button><button aria-pressed="true">±12 288</button></div>
+      <figcaption><span>Белая точка отмечает центр</span><span id="spacing">Шаг 768 блоков</span></figcaption>
+    </figure>
+    <aside class="sample">
+      <div class="samples" role="group" aria-label="Примеры точек на карте">
+        <button data-spot="0"><b>Снег</b><small>−35 и ниже</small></button>
+        <button data-spot="1"><b>Луг</b><small>−34 … +34</small></button>
+        <button data-spot="2"><b>Пустыня</b><small>+35 и выше</small></button>
+      </div>
+      <div id="reading" aria-live="polite">
+        <div class="coords"><span id="position"></span><span id="temperature"></span></div>
+        <h2 id="biome">Пустыня</h2>
+        <p id="outcome"></p>
+      </div>
+      <figure><img id="shot" width="1536" height="896" alt="Зона восстановления в пустыне" src="climate/desert.png">
+        <figcaption id="scene">Пример работы станции в этой зоне.</figcaption></figure>
+    </aside>
+  </section>
+  <section class="trail">
+    <div>
+      <p class="eyebrow">В своём мире</p>
+      <h2>Как выбрать место</h2>
+      <p>Карта выше составлена по замерам в мире с ключом <strong>1201</strong>. В другом мире ищи свои координаты. Индекс показывает относительное тепло региона и измеряется в условных единицах.</p>
+    </div>
+    <ol>
+      <li><strong>Возьми почвенный анализатор.</strong> Зажми Shift и нажми ПКМ по земле или воздуху. Клавиша 3 покажет дальние районы. Левой кнопкой поставь метку, правой можно её убрать.</li>
+      <li><strong>Проверь точку вблизи.</strong> Держи прибор в руке и иди по указателю. Клавиши 2 и 1 на карте покажут окрестности крупнее. Обычный ПКМ по земле покажет местный индекс и будущий биом.</li>
+      <li><strong>Установи станцию на свежей пустоши.</strong> Выбери крайнюю кнопку перед минусом, «По климату». Подай обычный субстрат и воду. Средней и большой станциям нужно вращение. <a href="index.html#stations">Подключение станций</a></li>
+    </ol>
+  </section>
+  <section class="photo-strip" aria-label="Как выглядит прибор в игре">
+    <figure><a href="climate/survey.png"><img src="climate/survey.png" width="1536" height="896" loading="lazy" alt="Метка на карте почвенного анализатора"></a><figcaption>Дальний замер показывает общий район. На этом масштабе соседние точки разделяют 768 блоков.</figcaption></figure>
+    <figure><a href="img/panel.png"><img src="img/panel.png" width="1536" height="896" loading="lazy" alt="Снежный блок на шестой кнопке станции"></a><figcaption>Прибор предсказывает результат для места установки. Эти условия распространятся на весь новый посев в зоне станции.</figcaption></figure>
+  </section>
+  <section class="trail rules">
+    <h2>Что будет с глиной</h2>
+    <div><p>Открытая истощённая земля проходит стадии роста. Когда созреет первая клетка, сменится климат всего участка 4×4. Глина, камень, вода и дороги получают тот же климат, сохраняя исходные блоки.</p>
+    <p>Если в зоне одна глина и нечего засеять, станция расходует одну клетку из порции на запуск климата. Остальной запас остаётся внутри. Повторный запуск в готовой зоне не перекрашивает биом.</p>
+    <p>Режимы луга, рощи, поймы и светосада по-прежнему работают независимо от географии. Опасные бури останутся за границей живого участка. <a href="weather.html">Погода в пустоши</a></p></div>
+  </section>
+</main>
+
+<footer class="imprint">
+   <span>Вторая весна · 0.10.0</span><span>Minecraft 1.21.1 · NeoForge · Create by Fuuka</span>
+   <span class="files"><a href="CREDITS.txt">Об издании</a></span>
+   <button id="backtop" type="button">Наверх ↑</button>
+</footer>
+</div>
+</body>
+</html>

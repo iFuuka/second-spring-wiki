@@ -1,0 +1,24 @@
+Вторая весна · Полевой справочник Create by Fuuka
+Издание 0.10.0 для Minecraft 1.21.1
+
+Это независимый проект сообщества. Он не связан с Mojang или Microsoft и не одобрен ими.
+Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
+
+Открой index.html в браузере. В справочнике есть игровой полигон на снимках, карта тепла для примера с ключом 1201, модели обитателей и панорама неба. Мод и сохранения в это издание не входят.
+
+Материалы
+Снимки сделаны в игре с модами сборки Create by Fuuka. Веб-модели подготовлены из авторских проектов Blockbench. Геометрия и анимации служат для просмотра в браузере.
+
+Компоненты
+Three.js и OrbitControls, 0.186.0, лицензия MIT
+Copyright © 2010–2026 three.js authors
+Текст лицензии сохранён в copperwing/three-orbit.min.js
+https://threejs.org/
+
+Golos Text. Copyright 2019 The Golos Text Project Authors.
+SIL Open Font License 1.1, fonts/golostext-OFL.txt
+https://github.com/google/fonts/tree/main/ofl/golostext
+
+Lora. Copyright 2011 The Lora Project Authors, with Reserved Font Name "Lora".
+SIL Open Font License 1.1, fonts/lora-OFL.txt
+https://github.com/google/fonts/tree/main/ofl/lora

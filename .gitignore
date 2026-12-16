@@ -1,0 +1,12 @@
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/docs/
+/docs/**/.env*
+/docs/**/.DS_Store
+/docs/**/Thumbs.db
+/docs/**/*.zip
+/docs/**/*.jar
+/docs/**/*.bbmodel
+/docs/**/.openai/

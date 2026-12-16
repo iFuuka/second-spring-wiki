@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Как пережить бурю и когда ждать сияние. Явления в пустоши, на лугу, в роще, пойме и светосаде.">
+<title>Небо пустошей · Create by Fuuka</title>
+<link rel="icon" href="img/sunbell.png">
+<link rel="stylesheet" href="fonts/faces.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="book.css">
+<script defer src="book.js"></script>
+<link rel="stylesheet" href="weather.css">
+<link rel="preload" as="image" href="weather/aurora.png">
+<script defer src="projection.js"></script>
+<script defer src="weather.js"></script>
+</head>
+<body class="page-weather">
+<div class="wrap">
+<a class="skip" href="#main">К содержанию</a>
+<header class="masthead">
+  <a class="wordmark" href="index.html" aria-label="Create by Fuuka, главная">
+    <img src="img/sunbell.png" alt="" width="34" height="34" class="icon">
+    <span>Create by Fuuka<small>Полевой справочник</small></span>
+  </a>
+  <nav id="chapters" aria-label="Разделы справочника"><a href="index.html#first">Как начать</a>
+<a href="index.html#stations">Станции</a>
+<a href="index.html#valley">Долина</a>
+<a href="climate.html">Климат</a>
+<a href="weather.html" aria-current="page">Погода</a>
+<a href="wildlife.html">Фауна</a>
+<a href="index.html#range">Полигон</a>
+</nav>
+  <div class="mast-tools">
+    <button id="find" type="button" aria-label="Поиск по справочнику" aria-haspopup="dialog"><i aria-hidden="true"></i><span>Поиск</span><kbd>/</kbd></button>
+    <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="chapters">Меню</button>
+  </div>
+</header>
+<main id="main">
+  <div class="intro">
+    <div><div class="eyebrow">Погода</div><h1>Небо пустошей</h1></div>
+    <div id="zone" role="group" aria-label="Местность">
+      <button data-zone="0">Пустошь</button><button data-zone="1">Луг</button><button data-zone="2">Роща</button><button data-zone="3">Пойма</button><button data-zone="4" aria-pressed="true">Светосад</button>
+    </div>
+  </div>
+  <section class="layout">
+    <figure>
+      <div class="subject" id="picture">
+        <img id="shot" src="weather/aurora.png" width="1536" height="896" alt="Планета с кольцами и сияние над светосадом">
+        <canvas id="dome" aria-label="Панорама неба. Стрелки поворачивают обзор, клавиша Пробел ставит на паузу." tabindex="0" hidden></canvas>
+        <div id="tools" hidden><button id="north">На север</button><button id="pause">Пауза</button></div>
+      </div>
+      <div class="group" id="types" role="group" aria-label="Явление"></div>
+      <figcaption>
+        <span id="legend">Снимок из игры. Выбери явление или открой панораму.</span>
+        <span id="orbit" role="group" aria-label="Виды светосада" hidden>
+          <button id="prev" aria-label="Предыдущий кадр">←</button>
+          <span id="frameLabel" aria-live="polite"></span>
+          <button id="next" aria-label="Следующий кадр">→</button>
+        </span>
+        <a id="source" href="weather/aurora.png" target="_blank" rel="noopener">Открыть кадр</a>
+      </figcaption>
+    </figure>
+    <aside aria-live="polite" id="details">
+      <div><p class="kicker" id="eyebrow">Светосад · ночь</p><h2 id="title">Звёздный прилив</h2></div>
+      <p id="frequency" aria-label="Периодичность">Раз в 7–9 ночей · 21:00–03:00</p>
+      <p id="about">Повернись на север и посмотри выше горизонта. Сквозь полярное сияние видны кольца планеты.</p>
+      <div class="rule"></div>
+      <div><h3 id="tiptitle">Пик в полночь</h3><p id="tip"></p></div>
+      <div id="preview"><p class="kicker">Проверить в творческом режиме</p>
+        <button id="copy" title="Скопировать команду"><code id="code">/springweather preview aurora</code><svg width="18" height="18" fill="none" viewBox="0 0 22 22" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M5 15H4a1.8 1.8 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+        <span class="caption" id="copyNote">Нажми на команду, чтобы скопировать.</span>
+      </div>
+    </aside>
+  </section>
+  <section class="notes" aria-label="Полевые записи">
+    <div><h3>Прогноз в пути</h3><p>В оазисе <code>/springweather</code> покажет день и время события. В светосаде в прогнозе всегда есть ближайший прилив. Если проспишь ночь, можешь пропустить его.</p></div>
+    <div><h3>По ту сторону границы</h3><p>Бури в пустоши начинаются с интервалом 20–40 минут. Предупреждение приходит за 25 секунд. Станция возвращает климат в том числе над глиной и камнем. В <a href="climate.html">снежных равнинах и пустынях</a> действуют обычные осадки этих биомов.</p></div>
+    <div><h3>Две минуты на всё</h3><p>В творческом режиме <code>/springweather demo</code> покажет все 12 явлений. Для выхода набери <code>/springweather stop</code>. Время в мире останется прежним.</p></div>
+  </section>
+</main>
+<footer class="imprint">
+   <span>Вторая весна · 0.10.0</span><span>Minecraft 1.21.1 · NeoForge · Create by Fuuka</span>
+   <span class="files"><a href="CREDITS.txt">Об издании</a></span>
+   <button id="backtop" type="button">Наверх ↑</button>
+</footer>
+</div>
+</body>
+</html>

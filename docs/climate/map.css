@@ -1,0 +1,60 @@
+.atlas-map,.photo-strip,.trail{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(34px,5vw,99px);align-items:start}
+.map-box{display:grid;gap:12px;min-width:0}
+.map-bar,.coords{display:flex;justify-content:space-between;align-items:baseline;gap:5px 16px;flex-wrap:wrap;font-size:15px;color:var(--shade)}
+.map-bar strong{font-weight:500;color:var(--ink)}
+#heat{width:100%;height:auto;display:block;cursor:crosshair;touch-action:manipulation;image-rendering:pixelated}
+#radii,.samples{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#radii button{text-align:center;padding:6px}
+.map-box figcaption{margin-top:-6px}
+.sample{min-width:0;gap:0;display:block}
+.samples button{padding:10px 0 12px;border-block:1px solid var(--edge);text-align:left;position:relative}
+.samples button:before{content:'';display:block;height:10px;width:10px;float:left;margin:6px 9px 0 1px;background:var(--band)}
+[data-spot="0"]{--band:#9fccec}
+[data-spot="1"]{--band:#99c799}
+[data-spot="2"]{--band:#f4bd75}
+.samples button[aria-pressed=true]{border-bottom-color:var(--band);box-shadow:0 1px 0 var(--band)}
+.samples button:hover,.samples button[aria-pressed=true]{color:var(--band)}
+.samples b{font-size:clamp(15px,1.25vw,19px);font-weight:550;display:block;line-height:1.28}
+.samples small{display:block;color:var(--shade);font-size:14px;margin:6px 0 0 20px}
+[data-zone="snow"]{--region:#b7defa}
+[data-zone="meadow"]{--region:#b5d899}
+[data-zone="desert"]{--region:#f1bc77}
+#reading{margin:clamp(16px,2.1vw,36px) 0}
+#temperature{color:var(--region);font-weight:550}
+#biome{margin:12px 0 14px;font-size:clamp(32px,3vw,49px)}
+.sample p,.trail p:not(.eyebrow),.trail li{color:var(--shade);font:400 clamp(16px,1.15vw,18px)/1.58 var(--label)}
+.sample p{min-height:4.7em}
+.page-climate main figure img{width:100%;height:auto;border-radius:4px}
+.trail{border-top:1px solid var(--edge);padding-top:clamp(27px,4.1vw,60px);margin-top:clamp(37px,5.4vw,82px);grid-template-columns:minmax(0,4fr) minmax(0,6fr)}
+.trail h2{margin-bottom:20px}
+.trail ol{gap:20px}
+.trail strong{font-weight:550;color:var(--ink)}
+.trail a{color:var(--stamp)}
+.trail p+p{margin-top:15px}
+.photo-strip{margin-top:clamp(25px,3.8vw,52px);grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.photo-strip a{cursor:zoom-in}
+@media(max-width:940px){
+  .atlas-map{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+  .samples small{margin-left:0}
+  .sample p{min-height:6.25em}
+  .trail{gap:31px}
+  #biome{font-size:29px}
+  .map-box figcaption{gap:3px 20px;flex-wrap:wrap}
+}
+@media(max-width:775px){
+  .atlas-map,.trail,.photo-strip{grid-template-columns:1fr;gap:26px}
+  .map-box{max-width:530px;width:100%;justify-self:center}
+  .sample p{min-height:0}
+  .trail h2{margin-bottom:12px}
+  .trail.rules{gap:0}
+  .photo-strip figcaption,.sample figcaption{margin-top:8px}
+  .samples button{min-height:62px}
+  .coords,.map-bar{font-size:14px}
+}
+@media(max-width:420px){
+  .samples,#radii{gap:5px}.samples small{font-size:12px}.samples b{font-size:14px}
+  .samples button:before{height:8px;width:8px;margin:5px 5px 0 0}
+  .coords,#radii button{font-size:13px}
+  .map-box figcaption{font-size:13px}
+  .page-climate .intro{margin-bottom:22px}
+}

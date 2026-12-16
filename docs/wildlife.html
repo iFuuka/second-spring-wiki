@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Шесть обитателей Второй весны. Интерактивные модели, характеристики, польза, приручение и опасности.">
+<title>Фауна · Create by Fuuka</title>
+<link rel="icon" href="img/sunbell.png">
+<link rel="stylesheet" href="fonts/faces.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="book.css">
+<script defer src="book.js"></script>
+<link rel="stylesheet" href="wildlife/field.css">
+<script defer src="copperwing/three-orbit.min.js"></script>
+<script defer src="wildlife/field.js"></script>
+<script defer src="wildlife/view.js"></script>
+</head>
+<body class="page-wildlife">
+<div class="wrap">
+<a class="skip" href="#main">К содержанию</a>
+<header class="masthead">
+  <a class="wordmark" href="index.html" aria-label="Create by Fuuka, главная">
+    <img src="img/sunbell.png" alt="" width="34" height="34" class="icon">
+    <span>Create by Fuuka<small>Полевой справочник</small></span>
+  </a>
+  <nav id="chapters" aria-label="Разделы справочника"><a href="index.html#first">Как начать</a>
+<a href="index.html#stations">Станции</a>
+<a href="index.html#valley">Долина</a>
+<a href="climate.html">Климат</a>
+<a href="weather.html">Погода</a>
+<a href="wildlife.html" aria-current="page">Фауна</a>
+<a href="index.html#range">Полигон</a>
+</nav>
+  <div class="mast-tools">
+    <button id="find" type="button" aria-label="Поиск по справочнику" aria-haspopup="dialog"><i aria-hidden="true"></i><span>Поиск</span><kbd>/</kbd></button>
+    <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="chapters">Меню</button>
+  </div>
+</header>
+<main id="main">
+  <nav class="species" id="species" aria-label="Обитатели мира"></nav>
+  <div class="species-title">
+    <div><p class="eyebrow" id="number"></p><h1 id="name">Рудоух</h1></div>
+    <p id="quote">Когда рыжий нос скроется в земле, ставь бур. Самое ценное лежит прямо под ним.</p>
+  </div>
+  <section class="specimen" aria-label="Портрет и свойства">
+    <figure class="specimen-view">
+      <div id="terrarium">
+        <img id="poster" width="1536" height="896" alt="Моб в Minecraft">
+        <canvas tabindex="0" id="model" aria-label="Поверни модель мышью или стрелками. Пробел ставит на паузу, Home возвращает исходный вид." hidden></canvas>
+        <div id="viewTools" hidden>
+          <button id="skin" type="button" aria-pressed="false">Ночной свет</button>
+          <button id="pause" type="button">Пауза</button>
+        </div>
+        <div id="orbitTools" hidden>
+          <button type="button" id="closer" aria-label="Приблизить">+</button>
+          <button type="button" id="farther" aria-label="Отдалить">−</button>
+          <button type="button" id="home">Сбросить вид</button>
+        </div>
+      </div>
+      <div class="group" id="moves" role="group" aria-label="Поведение" hidden></div>
+      <div id="pollen" hidden>
+        <label for="count">Пыльца на крыльях</label>
+        <div id="meter" role="group" aria-label="Запас пыльцы на модели">
+          <button type="button" data-units="0" aria-pressed="false">0</button>
+          <button type="button" data-units="1" aria-pressed="false">1</button>
+          <button type="button" data-units="2" aria-pressed="false">2</button>
+          <button type="button" data-units="3" aria-pressed="true">3</button>
+        </div>
+        <output id="count" aria-live="polite">3 из 3</output>
+      </div>
+      <figcaption class="model-hint"><span id="explain" role="status">Для управления моделью нужен JavaScript.</span></figcaption>
+    </figure>
+    <aside class="dossier">
+      <section class="purpose"><h2>Зачем он нужен</h2><p id="purpose"></p></section>
+      <section class="attributes">
+        <div class="attr-head"><h2>Характеристики</h2><span id="role"></span></div>
+        <dl class="attr-list" id="stats"></dl>
+        <div class="stat-actions">
+        <button id="compare-all" type="button" aria-haspopup="dialog" aria-controls="comparison">Сравнить всех</button>
+        <details class="units"><summary>Как читать значения</summary>
+          <p>Одно сердце даёт две единицы здоровья. Урон указан в сердцах на нормальной сложности, если у игрока нет брони. Броня указана в очках.</p>
+          <p>Скорость обозначает базовый атрибут Minecraft. Чем он выше, тем быстрее моб при прочих равных. На скорость в блоках за секунду влияют походка, рельеф, прыжки и рывки.</p>
+        </details>
+        </div>
+      </section>
+    </aside>
+  </section>
+  <dialog id="comparison" aria-labelledby="compare-title">
+    <form method="dialog"><h2 id="compare-title">Сравнение мобов</h2><button autofocus>Закрыть</button></form>
+    <div class="metric-choice"><label for="metric">Сравнить по</label><select id="metric"></select></div>
+    <table aria-labelledby="compare-title"><thead><tr id="labels"><th scope="col">Обитатель</th></tr></thead><tbody id="ratings"></tbody></table>
+    <p>Здоровье и урон указаны в сердцах. Урон рассчитан для игрока без брони на нормальной сложности. Скорость берётся из базовых атрибутов Minecraft.</p>
+  </dialog>
+  <section class="entry" aria-labelledby="title">
+    <div class="entry-main"><p class="eyebrow">Полевые заметки</p>
+      <h2 id="title"></h2>
+      <p id="meeting"></p>
+      <p id="how"></p>
+    </div>
+    <dl id="facts"></dl>
+    <div class="lesson"><h3 id="focus"></h3><p id="tip"></p></div>
+  </section>
+  <div class="field" id="plates"></div>
+  <section class="end-tools" aria-label="Творческий режим">
+    <div><h2>Вызвать в игре</h2><p>Команда для мира с разрешёнными командами. Яйцо призыва есть во вкладке KubeJS.</p></div>
+    <div class="summon"><code id="command"></code><button id="copy" type="button">Копировать</button></div>
+
+  </section>
+  <noscript><p>Чтобы просмотреть модели и выбрать животное, включи JavaScript.</p></noscript>
+</main>
+
+<footer class="imprint">
+   <span>Вторая весна · 0.10.0</span><span>Minecraft 1.21.1 · NeoForge · Create by Fuuka</span>
+   <span class="files"><a href="CREDITS.txt">Об издании</a></span>
+   <button id="backtop" type="button">Наверх ↑</button>
+</footer>
+</div>
+</body>
+</html>
