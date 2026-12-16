@@ -1,13 +1,14 @@
 # Вторая весна · Create by Fuuka
 
-[Открыть справочник](https://guide.superfuukagames.ru/) · Minecraft 1.21.1 · NeoForge · Издание 0.10.0
+[Открыть справочник](https://guide.superfuukagames.ru/) · Minecraft 1.21.1 · NeoForge · Издание 0.11.0
 
 В пустоши остался металл, а вернуть растения и воду предстоит тебе. Справочник поможет запустить первую станцию, выбрать место для снежной равнины и найти спутников для вылазок.
 
 - [Первые шаги](https://guide.superfuukagames.ru/#first) и [подключение станций](https://guide.superfuukagames.ru/#drive)
 - [Карта тепла](https://guide.superfuukagames.ru/climate.html) с примерами для мира с ключом 1201
 - [Погода](https://guide.superfuukagames.ru/weather.html#aurora) и [панорама звёздного неба](https://guide.superfuukagames.ru/weather.html#sky)
-- [Фауна](https://guide.superfuukagames.ru/wildlife.html#dig) с 3D-моделями шести обитателей и таблицей сравнения
+- [Фауна](https://guide.superfuukagames.ru/wildlife.html#dig) с 3D-моделями одиннадцати обитателей и таблицей сравнения
+- [Под водой](https://guide.superfuukagames.ru/wildlife.html?mob=copperfin#pond) с приманками для пруда и [промывкой лома в Create](https://guide.superfuukagames.ru/wildlife.html?mob=brass_shrimp#wash)
 
 ## Без интернета
 

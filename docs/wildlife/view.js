@@ -139,6 +139,7 @@
         }
       }
       mat.emissiveIntensity=mode===2 ? .80+.19*Math.sin(time*5.236) : .90+.09*Math.sin(time*2.16)
+      if(document.body.dataset.habitat==='water'&&!$('terrarium').classList.contains('night'))mat.emissiveIntensity*=.32
       renderer.render(scene,camera)
     }
     function orbit(azimuth,polar){
@@ -178,7 +179,7 @@
     function modeTo(i){
       if(i<0||i>=clips.length)return
       mode=i
-      if(location.hash!=='#'+clips[i]){
+      if((location.hash!=='#pond'||canvas.dataset.ready==='true')&&location.hash!=='#'+clips[i]){
         try{ history.replaceState(null,'','#'+clips[i]) }catch{}
       }
       time=0

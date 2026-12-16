@@ -1,5 +1,5 @@
 Вторая весна · Полевой справочник Create by Fuuka
-Издание 0.10.0 для Minecraft 1.21.1
+Издание 0.11.0 для Minecraft 1.21.1
 
 Это независимый проект сообщества. Он не связан с Mojang или Microsoft и не одобрен ими.
 Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.

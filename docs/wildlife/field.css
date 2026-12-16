@@ -178,3 +178,88 @@ body[data-mob=copperwing]{--scene:#3a3823;--line:#ffcf77}
   body[data-mob=copperwing] #moves{grid-template-columns:repeat(2,1fr)}
   #terrarium button{font-size:12px;padding:0 9px}
 }
+
+/* Water pages retain the field guide's typography and copper navigation. */
+body[data-habitat=water]{--scene:#103f4c;--line:#8de4d7}
+body[data-mob=rust_eel]{--scene:#452838;--line:#ffab76}
+body[data-mob=bell_jelly]{--scene:#352851;--line:#e4b7f4}
+body[data-mob=brass_shrimp]{--scene:#183c3b;--line:#ffc77e}
+body[data-mob=sail_ray]{--scene:#1c3e66;--line:#8fe8ff}
+.habitats{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;margin-top:18px;border-bottom:1px solid var(--edge)}
+.habitats a{font:500 15px/1.35 var(--label);display:flex;align-items:baseline;gap:9px;min-height:44px;padding:13px 0 11px;text-decoration:none;color:var(--shade);border-bottom:2px solid transparent;margin-bottom:-1px}
+.habitats a span{font-size:.84em;color:var(--shade);font-variant-numeric:tabular-nums}
+.habitats a:hover,.habitats a[aria-current]{color:var(--line);border-color:var(--line)}
+.habitats a[hidden],#pond[hidden]{display:none}
+.habitats #pond-link{font-size:14px;color:var(--line);margin-left:auto;text-decoration:underline;text-underline-offset:4px}
+#species{margin-top:13px}
+#species a span{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+body[data-habitat=water] #species a[aria-current]{color:var(--line);border-color:var(--line);background:var(--scene)}
+body[data-habitat=water] #terrarium.night{--scene:#172649}
+body[data-habitat=water] #terrarium:not(.night):before{opacity:.63}
+#pond{display:grid;grid-template-columns:1fr 1.16fr;column-gap:clamp(20px,4vw,70px);border:1px solid var(--edge);background:linear-gradient(116deg,#10262688,#121f2300);border-radius:8px;padding:clamp(18px,3vw,40px);margin-top:38px;scroll-margin-top:100px}
+#pond h2{margin:8px 0 15px;font-size:clamp(28px,2.4vw,38px)}
+#pond p:not(.eyebrow){color:var(--shade);font-size:16px;line-height:1.55;margin-bottom:12px}
+#pond .eyebrow{color:var(--line)}
+#pond kbd{font:inherit;color:var(--ink)}
+#pond>div>p a{color:var(--line)}
+.bait{display:grid;align-content:center}
+.bait a{display:grid;align-items:center;gap:12px;grid-template-columns:64px minmax(0,1.15fr) minmax(100px,.9fr);border-bottom:1px solid var(--edge);text-decoration:none;padding:7px 0;color:var(--ink)}
+.bait a:first-child{border-top:1px solid var(--edge)}
+.bait a:hover,.bait a:focus-visible{background:var(--wash);color:var(--line)}
+.bait img{object-fit:contain}
+.bait span{font-size:16px;font-weight:550;line-height:1.3}
+.bait small,.bait em{display:block;color:var(--shade);font-weight:400;font-size:14px;line-height:1.35;font-style:normal}
+.bait em{text-align:right}
+.bait small{color:var(--line);margin-top:3px}
+#pond p.pond-note{grid-column:1/-1;margin:18px 0 0;padding-left:14px;border-left:2px solid var(--line);color:var(--ink);font-size:15px}
+@media(min-width:1041px){#comparison th:first-child{min-width:194px}}
+@media(max-width:540px){
+  #comparison table{table-layout:fixed}
+  #comparison table thead th:first-child{width:53%}
+  #comparison :is(td,th){overflow-wrap:anywhere;hyphens:auto}
+  #comparison tbody td:is(:nth-child(3),:nth-child(6)){white-space:normal}
+  #comparison .metric-choice select{min-width:0;width:54%}
+}
+body[data-habitat=water] #stats dd{text-wrap:balance}
+@media(min-width:1051px){
+  body[data-habitat=water] #species{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:1050px) and (min-width:761px){
+  body[data-habitat=water] #species{grid-template-columns:repeat(5,minmax(0,1fr))}
+  body[data-habitat=water] #species a{flex-direction:column;text-align:center;gap:5px}
+}
+@media(max-width:905px){
+  #pond{grid-template-columns:1fr}
+  .bait{margin-top:8px}
+}
+@media(max-width:760px){
+  #species a{padding-right:6px}
+  .habitats{column-gap:18px;margin-top:10px}
+  .habitats a{font-size:14px;gap:5px}
+  .habitats #pond-link{font-size:13px}
+  .species-title h1{overflow-wrap:anywhere;hyphens:auto}
+  #stats dt,#stats dd{min-width:0;overflow-wrap:anywhere}
+  body[data-habitat=water] #moves{grid-template-columns:repeat(6,minmax(0,1fr))}
+  body[data-habitat=water] #moves button{grid-column:span 2}
+  body[data-habitat=water]:not([data-mob=rust_eel]) #moves button:nth-child(n+4){grid-column:span 3}
+}
+@media(max-width:545px){
+  .habitats{margin:5px 0 0;gap:0 15px}
+  .habitats a{font-size:13px}
+  .habitats #pond-link{margin-left:0;min-height:34px;padding:7px 0}
+  body[data-habitat=water] #species{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body[data-habitat=water] #species a:last-child{grid-column:1/-1;justify-content:center;min-height:40px}
+  #pond{margin-top:24px;padding:16px}
+  #pond p:not(.eyebrow){font-size:15px}
+  .bait a{grid-template-columns:46px minmax(0,1fr);gap:4px 11px;padding:10px 0}
+  .bait img{grid-row:span 2;width:46px;height:auto}
+  .bait em{grid-column:2;text-align:left;font-size:13px}
+  .bait span{font-size:15px}
+  .bait small{font-size:13px}
+}
+@media(max-width:375px){
+  .habitats{column-gap:12px}
+  .species-title h1{font-size:30px}
+  .habitats a{font-size:12px}
+  #species a{gap:4px}
+}

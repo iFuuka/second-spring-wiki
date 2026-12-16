@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Шесть обитателей Второй весны. Интерактивные модели, характеристики, польза, приручение и опасности.">
+<meta name="description" content="Одиннадцать обитателей Второй весны. Как заселить пруд, собрать линию промывки и пережить встречу с угрём. Интерактивные модели, характеристики, польза, приручение и опасности.">
 <title>Фауна · Create by Fuuka</title>
 <link rel="icon" href="img/sunbell.png">
 <link rel="stylesheet" href="fonts/faces.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="book.css">
-<script defer src="book.js"></script>
-<link rel="stylesheet" href="wildlife/field.css">
+<script defer src="book.js?v=b6047f16fb"></script>
+<link rel="stylesheet" href="wildlife/field.css?v=ef51ee27ec">
 <script defer src="copperwing/three-orbit.min.js"></script>
-<script defer src="wildlife/field.js"></script>
-<script defer src="wildlife/view.js?v=e6ae1d6414"></script>
+<script defer src="wildlife/field.js?v=3c08dfa9d6"></script>
+<script defer src="wildlife/view.js?v=18ad06cf55"></script>
 </head>
 <body class="page-wildlife">
 <div class="wrap">
@@ -38,6 +38,11 @@
   </div>
 </header>
 <main id="main">
+  <nav class="habitats" aria-label="Где искать обитателей">
+    <a id="land" href="wildlife.html?mob=ore_fox">На суше и у берега <span>6</span></a>
+    <a id="water" href="wildlife.html?mob=copperfin">Под водой <span>5</span></a>
+    <a href="#pond" id="pond-link" hidden>Как заселить пруд</a>
+  </nav>
   <nav class="species" id="species" aria-label="Обитатели мира"></nav>
   <div class="species-title">
     <div><p class="eyebrow" id="number"></p><h1 id="name">Рудоух</h1></div>
@@ -72,7 +77,7 @@
       <figcaption class="model-hint"><span id="explain" role="status">Для управления моделью нужен JavaScript.</span></figcaption>
     </figure>
     <aside class="dossier">
-      <section class="purpose"><h2>Зачем он нужен</h2><p id="purpose"></p></section>
+      <section class="purpose"><h2 id="purpose-title">Зачем он нужен</h2><p id="purpose"></p></section>
       <section class="attributes">
         <div class="attr-head"><h2>Характеристики</h2><span id="role"></span></div>
         <dl class="attr-list" id="stats"></dl>
@@ -80,7 +85,7 @@
         <button id="compare-all" type="button" aria-haspopup="dialog" aria-controls="comparison">Сравнить всех</button>
         <details class="units"><summary>Как читать значения</summary>
           <p>Одно сердце даёт две единицы здоровья. Урон указан в сердцах на нормальной сложности, если у игрока нет брони. Броня указана в очках.</p>
-          <p>Скорость обозначает базовый атрибут Minecraft. Чем он выше, тем быстрее моб при прочих равных. На скорость в блоках за секунду влияют походка, рельеф, прыжки и рывки.</p>
+          <p>Скорость обозначает базовый атрибут Minecraft. Чем он выше, тем быстрее моб при прочих равных. Сравнивай похожие виды. Скорость в блоках за секунду зависит ещё и от того, идёт моб, летит или плывёт.</p>
         </details>
         </div>
       </section>
@@ -101,9 +106,24 @@
     <dl id="facts"></dl>
     <div class="lesson"><h3 id="focus"></h3><p id="tip"></p></div>
   </section>
+  <section id="pond" hidden aria-labelledby="pond-name">
+    <div>
+      <p class="eyebrow">Практика</p>
+      <h2 id="pond-name">Как заселить пруд</h2>
+      <p>Оставь над дном два свободных блока воды. Отойди от центра, присядь и нажми <kbd>ПКМ</kbd> приманкой по дну. Если обитателю тесно или не подходит место, приманка останется у тебя.</p>
+      <p>Для креветки, стеклозвона и ската сначала <a href="index.html#stations">восстанови водоём</a>. Меднопёр приживётся и в пустоши.</p>
+    </div>
+    <div class="bait">
+      <a href="wildlife.html?mob=copperfin"><img alt="" src="wildlife/thumbs/copperfin.png" width="64" height="56"><span>Меднопёр<small>Реликтовое зерно</small></span><em>Любой пруд</em></a>
+      <a href="wildlife.html?mob=brass_shrimp"><img alt="" src="wildlife/thumbs/brass_shrimp.png" width="64" height="56"><span>Креветка-мойщица<small>Ржавые обломки</small></span><em>Чистая вода</em></a>
+      <a href="wildlife.html?mob=bell_jelly"><img alt="" src="wildlife/thumbs/bell_jelly.png" width="64" height="56"><span>Стеклозвон<small>Солнечная пыльца</small></span><em>Ночью, в Светосаде круглые сутки</em></a>
+      <a href="wildlife.html?mob=sail_ray"><img alt="" src="wildlife/thumbs/sail_ray.png" width="64" height="56"><span>Лазурный скат<small>Жемчужина росы</small></span><em>Пойма или Светосад, вода 3×3×2</em></a>
+    </div>
+    <p class="pond-note">Рыбку, креветку и медузу можно переселить ведром воды. Креветка и медуза останутся на месте, если присесть и нажать по ним пустой рукой. Повтори, чтобы отпустить.</p>
+  </section>
   <div class="field" id="plates"></div>
   <section class="end-tools" aria-label="Творческий режим">
-    <div><h2>Вызвать в игре</h2><p>Команда для мира с разрешёнными командами. Яйцо призыва есть во вкладке KubeJS.</p></div>
+    <div><h2>Вызвать в игре</h2><p id="summon-info">Команда для мира с разрешёнными командами. Яйцо призыва есть во вкладке KubeJS.</p></div>
     <div class="summon"><code id="command"></code><button id="copy" type="button">Копировать</button></div>
 
   </section>
@@ -111,7 +131,7 @@
 </main>
 
 <footer class="imprint">
-   <span>Вторая весна · 0.10.0</span><span>Minecraft 1.21.1 · NeoForge · Create by Fuuka</span>
+   <span>Вторая весна · 0.11.0</span><span>Minecraft 1.21.1 · NeoForge · Create by Fuuka</span>
    <span class="files"><a href="CREDITS.txt">Об издании</a></span>
    <button id="backtop" type="button">Наверх ↑</button>
 </footer>
